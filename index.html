@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japonya 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Japonya">
+<meta name="theme-color" content="#1F2A44">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{
+  --bg:#F6F4EF; --card:#FFFFFF; --ink:#1F2A44; --text:#1d2230; --muted:#6B6F7A; --line:#E5E1D8;
+  --red:#C0392B; --amber:#FFF4D6; --green:#E6F2E6; --soft:#EFEBE2; --nowbg:#FFF0EE;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0E1320; --card:#182033; --ink:#E9E6DF; --text:#E9E6DF; --muted:#9AA1B2; --line:#2A3348;
+    --amber:#3A3320; --green:#1E3324; --soft:#222B40; --nowbg:#3A2422; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans",Roboto,sans-serif;font-size:16px;line-height:1.4}
+header{position:sticky;top:0;z-index:20;background:#1F2A44;color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;border-bottom:3px solid var(--red)}
+header h1{margin:0;font-size:19px;letter-spacing:.2px}
+header h1 span{color:#E8B4AE;font-weight:500;font-size:14px;margin-left:6px}
+#status{font-size:12.5px;color:#D8D5CC;margin-top:2px}
+main{padding:12px 12px 110px;max-width:720px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:var(--card);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--muted);padding:8px 2px 7px;font-size:11px;font-family:inherit}
+nav button .i{display:block;font-size:20px;line-height:24px}
+nav button.on{color:var(--red);font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:58px;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--text);
+  border-radius:12px;padding:6px 8px;font-family:inherit}
+.chip b{display:block;font-size:17px;line-height:20px}
+.chip small{font-size:11px;color:var(--muted)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on small{color:#D8D5CC}
+.chip.today{box-shadow:0 0 0 2px var(--red)}
+.band{background:#1F2A44;color:#fff;border-radius:14px;padding:12px 14px;border-bottom:3px solid var(--red);margin-bottom:10px}
+.band h2{margin:0;font-size:19px}
+.band p{margin:2px 0 0;font-size:13.5px;color:#D8D5CC}
+.info{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.info div{padding:3px 0;display:flex;gap:8px}.info b{flex:0 0 86px}
+.row{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.row.now{background:var(--nowbg);border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.row.done{opacity:.5}.row.done .a{text-decoration:line-through}
+.time{flex:0 0 66px;text-align:center}
+.time button{width:100%;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:10px;padding:5px 2px;
+  font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;font-family:inherit}
+.row.done .time button{background:var(--ink);color:var(--card)}
+.now-tag{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 5px;margin-top:4px}
+.body{flex:1;min-width:0}
+.a{font-size:15px}
+.n{font-size:13px;color:var(--muted);margin-top:4px}
+.map{display:inline-block;margin-top:7px;font-size:13px;font-weight:600;color:var(--red);text-decoration:none;border:1px solid var(--red);border-radius:9px;padding:4px 10px}
+.box{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;border:1px solid var(--line)}
+.box.amber{background:var(--amber)}.box.green{background:var(--green)}.box.soft{background:var(--soft)}
+.box b.t{display:block;margin-bottom:2px}
+.pager{display:flex;gap:10px;margin-top:6px}
+.pager button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-family:inherit}
+.pager button.p{background:var(--red);color:#fff;border-color:var(--red)}
+h3{margin:18px 2px 8px;font-size:16px;color:var(--ink)}
+.item{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.item.done{opacity:.5}
+.item .ck{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--ink);background:none;color:var(--card);font-size:16px;line-height:1;padding:0}
+.item.done .ck{background:var(--ink)}
+.item .ttl{font-weight:700;font-size:15px}
+.item .d{font-size:13px;color:var(--muted);margin-top:3px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 7px;margin-bottom:4px;background:var(--soft);color:var(--ink)}
+.badge.late{background:#F8D7D2;color:#8B2018}.badge.soon{background:#FFE6A8;color:#6B4A00}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700;width:32%}
+.ph{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px 12px;margin-bottom:8px;width:100%;text-align:left;font-family:inherit;color:var(--text)}
+.ph .jp{font-size:19px;font-weight:600}.ph small{display:block;color:var(--muted);font-size:12.5px}
+#ov{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#ov .big{font-size:38px;font-weight:700;line-height:1.3}#ov .sm{font-size:16px;color:#555;margin-top:14px}
+#ov small{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);color:#888}
+a.call{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px;margin:0 8px 8px 0}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:10px 2px 3px}
+input.f{width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit}
+.link{background:none;border:0;color:var(--red);font-size:13px;text-decoration:underline;font-family:inherit;padding:8px 0}
+.foot{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>日本 Japonya 2026<span>9-17 Aralık</span></h1>
+  <div id="status"></div>
+</header>
+<main id="app"></main>
+<nav id="nav">
+  <button data-t="days"><span class="i">🗓️</span>Günler</button>
+  <button data-t="rez"><span class="i">🎫</span>Rezerv.</button>
+  <button data-t="tax"><span class="i">💴</span>Vergi</button>
+  <button data-t="tips"><span class="i">🧭</span>Pratik</button>
+  <button data-t="list"><span class="i">✅</span>Liste</button>
+</nav>
+<div id="ov" onclick="this.style.display='none'"><div class="big" id="ov1"></div><div class="sm" id="ov2"></div><small>Kapatmak için dokunun</small></div>
+
+<script>
+const DAYS = [{"no": 1, "date": "9 Aralık Çarşamba", "title": "Varış günü", "sub": "Haneda → Yotsuya", "info": [["Otel", "Hotel Keihan Tokyo Yotsuya (4 gece)"], ["Tempo", "Hafif. Uzun uçuş sonrası tek hedef: giriş işlemleri, damga, otele rahat ulaşmak."], ["Hava / ışık", "Gün doğumu ~06:40, gün batımı ~16:30 (Tokyo)"]], "rows": [{"t": "19:45", "a": "<b>HND'ye iniş.</b> Göçmenlik: pasaport + Visit Japan Web QR.", "n": "Yabancı (Foreigner) pasaport sırasına girin. QR kodunu ekran görüntüsü olarak da saklayın.", "map": "Haneda Airport Terminal 3"}, {"t": "~20:15", "a": "<b>Pasaporta fiziki 'Landing Permission' işlemi.</b> Otomatik kapıdan geçseniz bile görevliye gidip pasaportunuza iniş izni damgası/etiketi vurulmasını isteyin.", "n": "Vergi iadesi için kısa süreli ziyaretçi statüsünün pasaporttan doğrulanması gerekiyor. Damgayı burada halledin."}, {"t": "~20:45", "a": "Bagaj, gümrük (QR). eSIM'i aktifleyin. Havalimanı ATM'sinden ilk nakit yen.", "n": "Suica'ya bakiye yükleyin. Kartla yükleme çalışmazsa nakitle yükleyin."}, {"t": "~21:15", "a": "<b>Otele transfer.</b> Keikyu Havalimanı Hattı → Shinagawa → JR ile Tokyo → JR Chuo Hattı (Rapid) → Yotsuya. Toplam ~70 dk*.", "n": "Bavullarla yorgunsanız taksi de mantıklı: yaklaşık 8.000-10.000 ¥ ve ~40 dk*. Bu kararı yolda verin."}, {"t": "~22:45", "a": "Otele giriş. Yakındaki konbini (7-Eleven, Lawson, FamilyMart) veya geç saate kadar açık bir ramenci ile hafif akşam yemeği.", "n": "Yarın 08:30 çıkış. Erken yatın, jet lag'ı ilk gece yönetin.", "map": "Hotel Keihan Tokyo Yotsuya"}], "noteT": "Bugünün kritik notu", "note": "Damga ve QR işlemleri tamam olmadan havalimanından ayrılmayın. Çıkışta konbinide çöp poşeti ve su alın.", "rain": "Bu gün zaten çoğu iç mekan. Yağmurda taksi tercih edin.", "iso": "2026-12-09"}, {"no": 2, "date": "10 Aralık Perşembe", "title": "Modern Tokyo", "sub": "Meiji Jingu, Harajuku, Shibuya", "info": [["Otel", "Hotel Keihan Tokyo Yotsuya"], ["Rezervasyon", "Shibuya Sky (15:30-15:45 giriş). Han no Daidokoro rezervasyonu isteğe bağlı."], ["Hava / ışık", "Gün batımı ~16:30. Meiji Jingu kışın erken kapanır (~16:00*), sabah gidin."]], "rows": [{"t": "08:30", "a": "Yotsuya → <b>JR Chuo Hattı ile Shinjuku</b> (1 durak) → Yamanote Hattı ile Harajuku.", "n": "Toplam ~15 dk. Suica ile geçin."}, {"t": "09:00-10:15", "a": "<b>Meiji Jingu</b> orman yürüyüşü. Sake fıçıları, ana tapınak. Giriş ücretsiz.", "n": "Sessiz bölge. Ana tapınakta selam ve para atma ritüelini izleyin, sonra fotoğraf çekin.", "map": "Meiji Jingu"}, {"t": "10:30-11:45", "a": "<b>Takeshita Caddesi</b> ve krep. Ardından <b>Cat Street</b> üzerinden Shibuya'ya yürüyüş.", "n": "Yürürken yemeyin: krebi aldığınız yerin önünde yiyin. Yürüyüş ~20 dk.", "map": "Takeshita Street Harajuku"}, {"t": "12:00-13:15", "a": "Öğle: <b>Gyukatsu Motomura</b> (Shibuya). Alternatif: konveyör suşi (Uobei).", "n": "Sıra ~30-60 dk sürebilir. Sırayı bir kişi tutarken diğeri dolaşabilir.", "map": "Gyukatsu Motomura Shibuya"}, {"t": "13:30-15:15", "a": "Shibuya serbest: Shibuya Parco, Miyashita Park, Hachiko, Center Gai. <b>Yorgunsanız otelde dinlenme aralığı.</b>", "n": "İlk tam gün: jet lag varsa bu aralığı iptal etmek çok iyi bir karar."}, {"t": "15:30", "a": "<b>SHIBUYA SKY</b> (Scramble Square). Rezerve saatte içeride olun.", "n": "Bilet saati sabit, saati kaçırmayın. Gün batımı ~16:30: çatıda 16:00'dan itibaren yer tutun.", "map": "Shibuya Sky"}, {"t": "17:15-17:45", "a": "Shibuya Crossing: yerden geçin ve çevredeki katlardan izleyin.", "n": "Işıklar yanınca en güzeli."}, {"t": "18:30-20:30", "a": "Akşam: <b>Nonbei Yokocho</b> yakitori (küçük barlar) veya <b>Han no Daidokoro</b> (Wagyu).", "n": "Nonbei'de yer az; giremezseniz Ichiran veya Genki'ye geçin.", "map": "Nonbei Yokocho Shibuya"}, {"t": "~21:00", "a": "Yotsuya'ya dönüş.", "n": "Ginza hattı ile Akasaka-mitsuke, Marunouchi ile Yotsuya veya JR: Google Maps ile en kısa rotayı seçin."}], "noteT": "Dikkat", "note": "Shibuya Sky bileti tarihe/saate özeldir. Saat değişikliği genelde yalnızca bir kez ve gişede yapılabiliyor*; hava tahminini önceden kontrol edin.", "rain": "Yağmur: Meiji Jingu yağmurda da güzel. Harajuku yerine Shibuya Parco ve Loft iç mekanlarını uzatın. Shibuya Sky bileti sabit olduğundan kötü havada da gidin: bulutta bile şehir ışıkları görünür.", "iso": "2026-12-10"}, {"no": 3, "date": "11 Aralık Cuma", "title": "Gotemba Premium Outlets", "sub": "Günübirlik alışveriş + Fuji manzarası", "info": [["Otel", "Hotel Keihan Tokyo Yotsuya"], ["Rezervasyon", "Gidiş-dönüş otobüsü (Kasım'da alınmış olacak): sabah 08:30*, dönüş 17:00*"], ["Neden Cuma?", "Cumartesi outlet çok kalabalık olur. Hafta içi hem otobüs hem mağazalar rahat."]], "rows": [{"t": "07:15", "a": "Otelden çıkış. <b>JR Chuo Hattı ile Shinjuku</b> (1 durak, ~4 dk).", "n": "Otobüs bileti/QR kodu telefonda hazır olsun. Yolda için su ve atıştırmalık alın."}, {"t": "07:50", "a": "<b>Busta Shinjuku</b> otobüs terminali. Peron ve kalkış kapısını ekrandan doğrulayın.", "n": "En az 20 dk önce orada olun. Terminal büyük, bilet üzerindeki peron numarasına bakın.", "map": "Busta Shinjuku"}, {"t": "08:30", "a": "<b>Otobüs kalkışı*</b> → Gotemba (yaklaşık 1 sa 40 dk - 2 sa*, trafiğe göre).", "n": "Dönüş için biletin saatini ve dönüş durağını (Outlet içi otobüs durağı) not edin."}, {"t": "~10:15", "a": "<b>Gotemba Premium Outlets.</b> Fuji manzarası için erken saatlerde açık alana çıkın.", "n": "Açılış ~10:00*. Kış sabahları Fuji genelde açık olur ama garanti yok.", "map": "Gotemba Premium Outlets"}, {"t": "10:30-16:30", "a": "Alışveriş. Öğle yemeği: outlet içi restoran/food court. Bir mola ve kahve.", "n": "Her mağazada <b>pasaportunuzu</b> gösterin. Aynı mağazada aynı gün 5.000 ¥ (vergi öncesi) üzeri iade kapsamına girer. Tüm fişleri tek zarfta saklayın."}, {"t": "16:30", "a": "Son alışverişler, otobüs durağına yürüyüş. Ağır poşetleri düzenleyin.", "n": "Dönüş otobüsü 17:00: 15 dk önce durakta olun."}, {"t": "17:00", "a": "<b>Dönüş otobüsü*</b> → Shinjuku (~18:45-19:15*, trafik).", "n": "Cuma akşamı trafik uzayabilir."}, {"t": "19:30-21:30", "a": "Akşam: <b>Omoide Yokocho</b> (Shinjuku Batı Çıkışı) yakitori ve bira. Alternatif: Ichiran.", "n": "Duman çok, üstünüz kokabilir. Küçük nakit yen yanınızda olsun.", "map": "Omoide Yokocho Shinjuku"}, {"t": "~21:45", "a": "Yotsuya'ya dönüş (1 durak).", "n": "Alışveriş poşetlerini odada 'vergi iadesi torbası'nda toplayın."}], "noteT": "Tax-free için 3 kural", "note": "1) Kasada tam vergili ödeyeceksiniz, iade Narita'da. 2) Ürünleri kullanmayın/tüketmeyin; Japonya'da tüketilen ürünler iade kapsamı dışında. 3) Etiketleri, fişleri ve ürünleri Narita'ya kadar atmayın.", "rain": "Yağmur/kar: Outlet açık hava ağırlıklı; şemsiye/yağmurluk alın. Kötü görüşte Fuji manzarası olmayabilir, ama alışveriş planı aynı kalır.", "iso": "2026-12-11"}, {"no": 4, "date": "12 Aralık Cumartesi", "title": "Geleneksel ve Pop Kültür", "sub": "Tsukiji, Asakusa, Akihabara", "info": [["Otel", "Hotel Keihan Tokyo Yotsuya"], ["Tempo", "Erken kalkış, Tsukiji ve Senso-ji hafta sonu kalabalık. Öğleden sonra Akihabara daha rahat."], ["Hava / ışık", "Gün batımı ~16:30"]], "rows": [{"t": "07:00", "a": "Yotsuya → <b>Marunouchi Hattı ile Ginza</b> (~12 dk) → Hibiya Hattı ile Tsukiji (2 durak) veya Ginza'dan ~15 dk yürüyüş.", "n": "Kahvaltıyı Tsukiji'de yapacaksınız, otelde yemeyin."}, {"t": "07:30-09:00", "a": "<b>Tsukiji Dış Pazarı</b>: tamagoyaki (Japon omleti), ızgara deniz ürünleri, taze nigiri suşi.", "n": "Nakit yen. Yürürken yemek yasak sayılır, tezgâh önünde yiyin. Pazarın bazı günleri kapalı olabilir*: kontrol edin.", "map": "Tsukiji Outer Market"}, {"t": "09:15", "a": "Tsukiji'den <b>Higashi-ginza</b>'ya yürüyün (~7 dk), <b>Toei Asakusa Hattı</b> ile Asakusa (~20 dk).", "n": "Direkt hat, aktarma yok."}, {"t": "09:45-12:15", "a": "<b>Kaminarimon, Nakamise Caddesi, Senso-ji</b>, omikuji falı.", "n": "Kötü fal çıkarsa ağaç/raflara bağlayıp bırakın. Nakamise 10:00 civarı canlanır.", "map": "Senso-ji Asakusa"}, {"t": "12:15-13:15", "a": "Asakusa'da öğle yemeği (tempura, soba, unagi).", "n": "Çöpünüzü yanınızda taşıyın."}, {"t": "13:30", "a": "Akihabara'ya geçiş: Tsukuba Express ile ~5 dk veya Ginza hattı + JR.", "n": "En rahat rotayı Google Maps ile seçin."}, {"t": "14:00-17:30", "a": "<b>Akihabara</b>: Super Potato (retro oyun), Radio Kaikan, Yodobashi Akiba (elektronik, tax-free), Gachapon Kaikan, Magikarp Taiyaki.", "n": "Yodobashi'de pasaport gerekir. Japonya 100 V'tur: elektronik alırken Türkiye voltajıyla uyumunu kontrol edin.", "map": "Super Potato Akihabara"}, {"t": "18:00-19:30", "a": "Akşam yemeği: konveyör suşi (Genki / Uobei / Mori Mori) veya yakınında ramen.", "n": "Dokunmatik ekran siparişli; tabak ~150-300 ¥."}, {"t": "~20:00", "a": "Ochanomizu → JR Chuo Hattı (Rapid) → Yotsuya (~8 dk).", "n": "Yarın Shinkansen günü: bavulu bu akşam toparlayın."}], "noteT": "Dikkat", "note": "Yarın 13 Aralık: otelden check-out ve Shinkansen. Bavulunuzu bu akşam kapatın; sabah acele etmeyin.", "rain": "Yağmur: Tsukiji'yi kısa tutun, Akihabara ve Asakusa çevresindeki galerileri uzatın. Senso-ji kapalı alanları yağmurda daha az kalabalık olur.", "iso": "2026-12-12"}, {"no": 5, "date": "13 Aralık Pazar", "title": "Osaka'ya geçiş", "sub": "Shinkansen, Osaka Kalesi, Dotonbori", "info": [["Otel", "Hotel Elcient Osaka Umeda (3 gece)"], ["Rezervasyon", "Shinkansen Nozomi (13 Kasım'da alınacak) - E koltuğu"], ["Neden bu sıra?", "Osaka Kalesi kışın erken kapanır (~17:00*); önce kale, akşam Namba/Dotonbori."]], "rows": [{"t": "08:15", "a": "Check-out. Yotsuya → <b>JR Chuo Hattı (Rapid) ile Tokyo</b> (~6 dk).", "n": "Bavullar büyükse asansör/rampa yerlerini önceden bakın."}, {"t": "08:45", "a": "Tokyo İstasyonu: <b>ekiben (bento)</b> ve içecek alın. Nozomi'ye binin.", "n": "Trende yemek serbest ve gelenekseldir. Kalkış saati biletinizde yazılıdır.", "map": "Tokyo Station"}, {"t": "~09:00", "a": "<b>Shinkansen Nozomi</b> (Tokyo → Shin-Osaka, ~2 sa 30 dk). Sağ taraf E koltuğu.", "n": "Kalkıştan ~45 dk sonra Shin-Fuji civarında Fuji görünür (hava açıksa)*. Bavul 160 cm'den büyükse özel rezervasyon gerekir; normal valiz için gerekmiyor."}, {"t": "~11:30", "a": "Shin-Osaka → JR Kyoto Hattı ile <b>Osaka (Umeda)</b> (1 durak, ~4 dk).", "n": "Osaka'da yürüyen merdivende SAĞDA durun."}, {"t": "~12:00", "a": "<b>Hotel Elcient Osaka Umeda</b>: bagaj bırakma (check-in ~15:00*).", "n": "Bagaj fişini alın, değerli eşyaları yanınızda taşıyın.", "map": "Hotel Elcient Osaka Umeda"}, {"t": "12:30-13:15", "a": "Umeda'da hızlı öğle yemeği (Umeda çevresi: ramen, udon, tonkatsu).", "n": "Hafif tutun, akşam Dotonbori var."}, {"t": "13:15", "a": "<b>JR Osaka Çevre Hattı (Loop)</b> ile Osakajokoen (~20 dk*).", "n": "Direkt hat."}, {"t": "13:45-16:15", "a": "<b>Osaka Kalesi</b> ve parkı. Tenshukaku (kale müzesi) içi opsiyonel.", "n": "Kale kapanışı ~17:00*, son giriş ~16:30*. Gün batımı ~16:50.", "map": "Osaka Castle"}, {"t": "16:30", "a": "Namba'ya geçiş (metro, ~30 dk*).", "n": "Google Maps ile en hızlı rotayı seçin."}, {"t": "17:15-18:30", "a": "<b>Namba Yasaka Tapınağı</b> (dev aslan başı). Opsiyonel: Hozenji Yokocho.", "n": "Fotoğraf için ışıklar yanmadan gidin.", "map": "Namba Yasaka Shrine"}, {"t": "18:30-21:30", "a": "<b>Dotonbori</b>: Glico Man, kanal kenarı. Akşam yemeği: <b>Okonomiyaki Okaru</b>.", "n": "Sıra olabilir. Aşçı üzerine mayonezle şekil çizer.", "map": "Okonomiyaki Okaru Dotonbori"}, {"t": "~21:45", "a": "Namba → <b>Midosuji Hattı</b> ile Umeda (direkt, ~9 dk*). Otele giriş.", "n": "Check-in'i tamamlayın, dinlenin."}], "noteT": "Dikkat", "note": "Osaka'ya geldiğiniz gün en riskli nokta yorgunluk ve bavul. Osaka Kalesi'ni atlamak istemezseniz sabah erken bir Nozomi (08:00-09:00) şart.", "rain": "Yağmur: Osaka Kalesi'ni kısa tutun (içeride müze var). Dotonbori ve Namba çoğunlukla kapalı arkadlarla bağlı; akşam planı aynı kalır.", "iso": "2026-12-13"}, {"no": 6, "date": "14 Aralık Pazartesi", "title": "Kyoto günübirlik", "sub": "Fushimi Inari, Kiyomizu-dera, Gion, Pontocho", "info": [["Otel", "Hotel Elcient Osaka Umeda"], ["Tempo", "Yoğun gün: erken çıkış, çok yürüyüş. Rahat ayakkabı."], ["Hava / ışık", "Kyoto gün batımı ~16:50. Aralık ortasında sonbahar yaprakları büyük ölçüde bitmiş olabilir."]], "rows": [{"t": "07:30", "a": "Osaka İstasyonu → <b>JR Kyoto Hattı Special Rapid (Shinkaisoku)</b> ile Kyoto (~30 dk).", "n": "Kahvaltıyı istasyondan alıp yolda yapabilirsiniz."}, {"t": "08:05", "a": "Kyoto → <b>JR Nara Hattı</b> ile Inari (~5 dk).", "n": "Sabah erken saat kalabalığı azaltır."}, {"t": "08:15-10:30", "a": "<b>Fushimi Inari Taisha</b> (kırmızı torii kapıları). Yotsutsuji dönüm noktasına kadar ~40 dk yukarı yürüyüş.", "n": "24 saat açık. Tamamı 2-3 saat sürer; enerjinize göre geri dönün.", "map": "Fushimi Inari Taisha"}, {"t": "10:30", "a": "Keihan Fushimi-Inari → <b>Keihan Hattı ile Kiyomizu-Gojo</b> (~10 dk*), ~15 dk yokuş yürüyüş.", "n": "Alternatif: Kyoto'ya dönüp otobüs, ama Keihan daha hızlı."}, {"t": "11:15-12:45", "a": "<b>Kiyomizu-dera</b> ve teras manzarası.", "n": "Kış kapanış ~18:00*. Giriş ücretli*.", "map": "Kiyomizu-dera"}, {"t": "12:45-14:15", "a": "<b>Ninenzaka / Sannenzaka</b> ahşap sokakları. Öğle: Ramen Sen no Kaze veya Chao Chao (gyoza).", "n": "Çıtır gyoza Chao Chao'da, ramen için Sen no Kaze; konumları çıkmadan önce haritada kontrol edin*."}, {"t": "14:30-17:00", "a": "<b>Yasaka Tapınağı</b> → <b>Gion</b> (Hanamikoji). Geyşa/maiko görürseniz saygıyla uzaktan fotoğraf çekin.", "n": "Gion'un özel sokaklarına girmeyin; bazı sokaklarda fotoğraf yasağı var*.", "map": "Gion Hanamikoji Kyoto"}, {"t": "17:00-19:30", "a": "<b>Pontocho</b> sokağında akşam yemeği, Kamogawa nehir yürüyüşü.", "n": "Yer için erken gidin; küçük mekanlar dolabilir.", "map": "Pontocho Kyoto"}, {"t": "19:45", "a": "Kawaramachi → <b>Hankyu Kyoto Hattı ekspres</b> ile Osaka-Umeda (~45 dk*, ~400 ¥*).", "n": "Direkt hat, aktarma yok."}], "noteT": "Dikkat", "note": "Bugün Nara ve Kyoto'yu karıştırmayın: bugünün tek hedefi Kyoto. Çok yorulursanız Kiyomizu ile Gion'u kısaltıp Pontocho akşam yemeğine erken geçin.", "rain": "Yağmur: Fushimi Inari yağmurda kaygan ve çamurlu olabilir; kısa tutun. Nishiki Pazarı (kapalı çarşı) ve Kyoto İstasyonu çevresi iç mekan alternatifi.", "iso": "2026-12-14"}, {"no": 7, "date": "15 Aralık Salı", "title": "Nara ve Osaka Lezzetleri", "sub": "Nara, Shinsekai, Wagyu", "info": [["Otel", "Hotel Elcient Osaka Umeda"], ["Rezervasyon", "Akşam Wagyu yakiniku masası (Namba/Shinsaibashi) önerilir"], ["Hava / ışık", "Todai-ji kış saatlerinde erken kapanır*; Nara'ya sabah gidin"]], "rows": [{"t": "07:45", "a": "Osaka İstasyonu → <b>JR Yamatoji Rapid</b> ile Nara (~55 dk*).", "n": "Umeda'dan Nara ~1 saat; '40 dk' değeri Namba'dan Kintetsu içindir."}, {"t": "08:45-11:30", "a": "<b>Nara Parkı</b> ve geyikler (shika senbei ile besleme). <b>Todai-ji</b>: Dev Buda, sütundaki 'Şans Deliği'.", "n": "Geyikler kağıt/poşet yer; poşetleri saklayın. Todai-ji kış kapanışı ~16:30-17:00*.", "map": "Nara Park"}, {"t": "11:45", "a": "<b>Nakatanidou</b> mochi gösterisi (Sanjo-dori üzerinde).", "n": "Sıcak, taze mochi. Kalabalık öğlene doğru artar.", "map": "Nakatanidou Nara"}, {"t": "12:30-14:00", "a": "Öğle: Naramachi çevresi, hafif yemek.", "n": "Akşamın kushikatsu ve Wagyu programı ağır olacak."}, {"t": "14:30", "a": "Nara → Osaka (Tennoji üzerinden, ~1 sa*).", "n": "JR ile Tennoji'ye inin."}, {"t": "15:30-17:30", "a": "<b>Shinsekai</b> ve Tsutenkaku. <b>Kushikatsu</b> (derin yağda şiş).", "n": "ALTIN KURAL: ısırılmış şişi ortak sos kabına ASLA ikinci kez batırmayın. Tabağı hafif tutun: 4-5 şiş yeter.", "map": "Shinsekai Tsutenkaku"}, {"t": "18:30-20:30", "a": "<b>Wagyu / yakiniku</b> akşam yemeği (Namba veya Shinsaibashi).", "n": "Gerçek Kobe eti pahalıdır ve sertifikalıdır; 'Kobe' adını her yerde görürsünüz. Wagyu yakiniku da çok iyi."}, {"t": "~21:00", "a": "Umeda'ya dönüş (Midosuji Hattı).", "n": "Yarın Tokyo'ya dönüş: bavulu bu gece toplayın."}], "noteT": "Dikkat", "note": "Yarın sabah Shinkansen: bavulu ve fişleri bu gece düzenleyin.", "rain": "Yağmur: Todai-ji büyük ölçüde iç mekan; Nara Parkı'nı kısa tutun. Shinsekai ve Namba için şemsiye yeter.", "iso": "2026-12-15"}, {"no": 8, "date": "16 Aralık Çarşamba", "title": "Tokyo'ya dönüş", "sub": "Shinkansen, teamLab Planets, Tokyo Belediye Binası", "info": [["Otel", "Hotel Keihan Tokyo Yotsuya (son gece)"], ["Rezervasyon", "Shinkansen Osaka → Tokyo (~10:30*, 16 Kasım'da alınacak). teamLab Planets 15:00-16:00 seansı."], ["Hava / ışık", "Gün batımı ~16:30. teamLab'da dize kadar suya gireceksiniz."]], "rows": [{"t": "08:30", "a": "Kahvaltı, check-out. Bagajları alın.", "n": "Yarın uçuş: bavulları şimdiden dengeleyin."}, {"t": "09:45", "a": "Osaka → JR ile <b>Shin-Osaka</b> (~4 dk).", "n": "Ekiben/atıştırmalık alın."}, {"t": "~10:30", "a": "<b>Shinkansen Nozomi</b> (Shin-Osaka → Tokyo, ~2 sa 30 dk). Fuji tarafı cam koltuk.", "n": "Koltuğu SmartEX koltuk haritasında doğrulayın."}, {"t": "~13:15", "a": "Tokyo → JR Chuo Hattı ile <b>Yotsuya</b> (~6 dk). Otele bagaj bırakma / check-in.", "n": "Check-in ~15:00*. Bagajı resepsiyona bırakıp devam edin."}, {"t": "14:00", "a": "Yotsuya → Namboku Hattı ile Ichigaya → <b>Yurakucho Hattı ile Toyosu</b> (~35-40 dk*).", "n": "Toyosu'dan teamLab'a yürüyüş. Alternatif: Yurikamome ile Shin-Toyosu."}, {"t": "15:00-17:00", "a": "<b>teamLab Planets</b> (Toyosu). 15:00-16:00 seansı.", "n": "Dizlere kadar suya girilir: pantolon paçalarını sıvayın, kolay çıkan ayakkabı giyin, etek/bol elbiseden kaçının. Aynalı odalar vardır.", "map": "teamLab Planets Tokyo"}, {"t": "17:30", "a": "Shinjuku'ya geçiş (~40 dk*).", "n": "Akşam yemeği önce."}, {"t": "18:15-19:15", "a": "Akşam yemeği: <b>Ichiran Ramen</b> (Shinjuku).", "n": "Tek kişilik bölmeler; acılık, sarımsak, noodle sertliği seçin.", "map": "Ichiran Shinjuku"}, {"t": "19:30-21:15", "a": "<b>Tokyo Belediye Binası</b> güney gözlem katı (45. kat), ücretsiz.", "n": "Kapanış ~22:00*, son giriş ~21:30*. Güvenlik kontrolü var. Resmi takvimden kapalı gün kontrol edin*.", "map": "Tokyo Metropolitan Government Building"}, {"t": "~21:45", "a": "Yotsuya'ya dönüş (JR Chuo, 1 durak).", "n": "Valizi son kez kontrol edin."}], "noteT": "Dikkat", "note": "Bugün saat alışverişi yok. Ürünlerin hepsi tamam mı kontrol edin: fişler, garanti belgesi, kutu.", "rain": "Yağmur: bugünün büyük kısmı iç mekan. Tokyo Belediye Binası yağmurda görüş azdır; bulutluysa Ginza depachika'ya kayabilirsiniz.", "iso": "2026-12-16"}, {"no": 9, "date": "17 Aralık Perşembe", "title": "Dönüş günü", "sub": "Character Street, Ginza, Narita", "info": [["Otel", "Hotel Keihan Tokyo Yotsuya (check-out 11:00*, bagajı resepsiyonda bırakın)"], ["Uçuş", "NRT 21:55 → IST 05:45 (18 Aralık). Havalimanında en geç ~18:00'de olun."], ["Tempo", "Saat alışverişi ve Narita için hedef: 15:30'da bagajı alıp yola çıkmak."]], "rows": [{"t": "07:30", "a": "Kahvaltı, çantayı son kez kontrol edin.", "n": "Alışveriş poşetlerini ve fişleri tek yerde toplayın."}, {"t": "09:15", "a": "Yotsuya → <b>Tokyo İstasyonu</b> (JR Chuo Rapid, ~6 dk).", "n": "Bagajı otelde bırakın; elde yalnızca alışveriş çantası."}, {"t": "09:45-11:30", "a": "<b>Tokyo Character Street</b> (Tokyo İstasyonu, Yaesu tarafı): Pokémon Store, KitKat, Rilakkuma vb.", "n": "Açılış ~10:00*. Hediyelikleri burada bitirin.", "map": "Tokyo Character Street"}, {"t": "11:45", "a": "<b>Ginza</b>: Tokyo → Ginza (~1 durak metro veya ~15 dk yürüyüş).", "n": "Pasaportu yanınızda taşıyın."}, {"t": "12:00-14:00", "a": "<b>LÜKS SAAT ALIŞVERİŞİ.</b> Fatura + garanti belgesi + kutu. Tam vergi ödeyin.", "n": "Randevu ve stok bilgisini önceden teyit edin. Fişi kaybetmeyin. Saat, fatura ve garanti belgesi ELDE taşınacak.", "map": "Ginza Tokyo"}, {"t": "14:00-14:45", "a": "<b>Mitsukoshi Ginza depachika</b> (bodrum gurme katı): çikolata, wagashi, hazır bento.", "n": "Isetan depachika Shinjuku'dadır, Ginza'da değil.", "map": "Mitsukoshi Ginza"}, {"t": "15:00", "a": "Ginza → Marunouchi Hattı ile Yotsuya (~12 dk*) → bagajı alın.", "n": "Otel resepsiyondan bagajı isteyin."}, {"t": "~15:45-16:15", "a": "Yotsuya → Tokyo (JR Chuo, ~6 dk) → <b>Narita Ekspresi (NEX)</b> bileti. Tokyo → NRT ~55-65 dk*.", "n": "NEX Yotsuya'da durmaz. Tüm koltuklar rezervedir; Tokyo veya Shinjuku'dan alın*. Ücret ~3.000 ¥*."}, {"t": "~17:30-18:00", "a": "<b>NRT'ye varış.</b> Terminal bilgisini biletten teyit edin.", "n": "En geç 18:00'de içeride olun.", "map": "Narita International Airport"}, {"t": "18:00", "a": "<b>1) Tax-free kiosku:</b> pasaportu tarayın → Yeşil/Kırmızı.", "n": "Kiosk check-in'den ÖNCE. Kırmızıysa ürünleri gümrük noktasında gösterin. Saat el bagajında kalır."}, {"t": "~18:30", "a": "<b>2) Check-in ve bagaj.</b> 3) Güvenlik/pasaport kontrolü.", "n": "Kioskta sorun çıkarsa bu süre yedek bırakıyor."}, {"t": "19:30-21:25", "a": "Duty free, kalan yen ile son alışveriş, yemek.", "n": "Kart/harcama limitlerini ve yen bozdurmayı düşünün."}, {"t": "21:55", "a": "<b>NRT → IST uçuşu.</b>", "n": "18 Aralık 05:45'te IST'de. Türkiye gümrüğü için fatura ve garanti belgesi el bagajında."}], "noteT": "Kritik", "note": "Bugün tax-free ve saat işlemi için zaman çok değerli. 15:30'da Ginza'dan çıkmayı hedefleyin; gecikirseniz Character Street'i kısaltın.", "rain": "Yağmur: bugünün planı zaten iç mekan (Tokyo İstasyonu, Ginza, depachika).", "iso": "2026-12-17"}];
+
+const REZ = [
+ {due:"2026-10-15", when:"Şimdi - Ekim ortası", t:"teamLab Planets (16 Aralık)", d:"Resmi teamLab sitesi veya Klook. 15:00-16:00 arası giriş seçin. Yaklaşık 2 saat ayırın."},
+ {due:"2026-10-15", when:"Şimdi - Ekim ortası", t:"Han no Daidokoro (Wagyu) ve Osaka Wagyu yakiniku masası", d:"Yakiniku için rezervasyon şart sayılır. Tokyo için 10 Aralık akşamı, Osaka için 15 Aralık akşamı."},
+ {due:"2026-10-15", when:"Şimdi - Ekim ortası", t:"Lüks saat: stok teyidi", d:"Mağazayla önceden yazışıp modelin stokta olduğunu ve o gün randevu alabileceğinizi teyit edin."},
+ {due:"2026-11-11", when:"11 Kasım", t:"Gotemba otobüsü (11 Aralık)", d:"highway-bus.jp veya Japan Bus Online. Sabah 08:30*, dönüş 17:00*. Satış genelde 1 ay öncesinden açılır*."},
+ {due:"2026-11-12", when:"12 Kasım'dan itibaren kontrol", t:"Shibuya Sky (10 Aralık)", d:"Resmi site veya Klook. Açılış süresi 2-4 hafta arası değişiyor*; 12 Kasım'dan bakın, en geç 26 Kasım. Gün batımı ~16:30, giriş 15:30-15:45."},
+ {due:"2026-11-13", when:"13 Kasım", t:"Shinkansen Tokyo → Osaka (13 Aralık)", d:"SmartEX. Sağ taraf E koltuğu (Fuji tarafı, cam). Satış genelde 10:00 JST'de açılır* (Türkiye 04:00). Sabah erken bir Nozomi."},
+ {due:"2026-11-16", when:"16 Kasım", t:"Shinkansen Osaka → Tokyo (16 Aralık)", d:"SmartEX. Fuji tarafındaki CAM koltuğu seçin (D koltuğu koridor olabilir). ~10:30* civarı Nozomi."},
+ {due:"2026-12-02", when:"2-8 Aralık", t:"Visit Japan Web", d:"vjw-lp.digital.go.jp (ücretsiz). Göç ve gümrük QR kodlarını ekran görüntüsü olarak da kaydedin."},
+ {due:"2026-12-08", when:"Uçuştan önce", t:"eSIM, Suica (Apple Wallet), sigorta, 30-50 bin ¥ nakit", d:"Suica'ya Türk kartıyla bakiye yüklendiğini önceden deneyin. Yedek: havalimanında kart alıp nakitle yükleyin."},
+ {due:"2026-12-08", when:"Uçuştan önce", t:"Türkiye'ye dönüş gümrüğü", d:"IST'de muafiyet limiti ve saat beyanı kurallarını Ticaret Bakanlığı kaynaklarından kontrol edin. Fatura ve garanti belgesini saklayın."}
+];
+
+const TAX_STEPS = [
+ "<b>Kasada tam vergili fiyatı ödersiniz</b> (genel ürünlerde %10, gıdada %8). Pasaportu gösterirsiniz; iade yöntemi ödeme sırasında kaydedilir.",
+ "<b>Satın almadan sonra 90 gün içinde</b> Japonya'dan çıkmanız gerekir. Sizin için sorun yok.",
+ "<b>Çıkışta, bagaj check-in'inden ÖNCE</b> havalimanındaki tax-free kioskuna pasaportu okutursunuz. <b>Yeşil</b>: işlem tamam. <b>Kırmızı</b>: ürünleri gümrük denetim noktasında göstermeniz gerekir.",
+ "Mühürlü poşet, günlük 500.000 ¥ limiti ve genel/sarf ayrımı kalkmıştır. <b>Alt limit:</b> aynı mağazada aynı gün 5.000 ¥ (vergi öncesi). Japonya'da tüketilen ürün iade dışıdır."
+];
+const TAX_STRAT = [
+ ["Saat","Alışverişi <b>en sona</b> yapmak taşıma riskini azaltır. Ödemeyi <b>tam vergili</b> yapın (1,3 milyon ¥ için ~130.000 ¥ iade beklentisi; tutar mağaza/iade şirketi koşullarına göre değişebilir, önceden sorun). Fatura, garanti belgesi ve kutuyu birlikte tutun."],
+ ["Saat el bagajında","Saati asla yük bagajına koymayın. Kırmızı sonuçta gösterilmesi gerekir; ayrıca değerli ürün riski var. Fatura ve garanti belgesi de el çantasında."],
+ ["Diğer alışveriş","Fişleri bir zarfta toplayın, ürünleri ayrı torbada tutun. Kioskta sonuç çıkana kadar valize gömmeyin. Etiket ve paketleri koruyun."],
+ ["Pasaport damgası","Haneda'da fiziki 'Landing Permission' işlemini yaptırın; mağazalar kısa süreli ziyaretçi statüsünü pasaporttan doğrular."],
+ ["Narita süresi","Sistemin ilk haftalarında kuyruk olabilir. NRT'ye en geç ~18:00 varışını hedefleyin."],
+ ["Türkiye gümrüğü","IST'de muafiyet limiti ve beyan kurallarını Ticaret Bakanlığı'ndan kontrol edin; faturayı saklayın. Bu, Japon vergi iadesinden ayrı bir süreçtir."]
+];
+const ADAP = [
+ ["Chopstick","Çubukları pilav kasesine dik saplamayın (cenaze ritüeli çağrışımı). Altlığa (hashi-oki) koyun."],
+ ["Bahşiş","Yok. Masada para bırakmayın; ödemeyi kasadaki küçük tepsiye koyun."],
+ ["Sokakta yemek","Yürürken yiyip içmeyin; aldığınız yerin önünde durup tüketin."],
+ ["Çöp","Sokakta çöp kutusu az; çantada küçük çöp poşeti taşıyın."],
+ ["Toplu taşıma","Telefonla konuşmayın, sessiz olun. Yürüyen merdiven: Tokyo'da solda, Osaka'da sağda durulur."]
+];
+const PHR = [
+ ["Çok teşekkürler","ありがとうございます","Arigatō gozaimasu"],
+ ["Affedersiniz / Bakar mısınız","すみません","Sumimasen"],
+ ["Bunu istiyorum","これをください","Kore o kudasai"],
+ ["Çok lezzetli!","おいしい！","Oishii!"],
+ ["Hesap lütfen","お会計お願いします","O-kaikei onegaishimasu"],
+ ["Vergi iadesi (tax-free)","免税お願いします","Menzei onegaishimasu"],
+ ["Tuvalet nerede?","トイレはどこですか？","Toire wa doko desu ka?"],
+ ["İngilizce biliyor musunuz?","英語を話せますか？","Eigo o hanasemasu ka?"]
+];
+const TIPS = [
+ ["Elektrik","Japonya 100 V, A tipi (2 yassı pin). Türk fişleri için adaptör alın. Telefon/laptop şarjları genelde çift voltajlıdır; saç kurutma makinesi gibi cihazları kontrol edin."],
+ ["İlaç","Reçeteli ilaçları orijinal ambalajında ve reçete/rapor ile taşıyın; bazı ilaçlar (ör. bazı soğuk algınlığı ilaçları) Japonya'da kısıtlıdır."],
+ ["JR Pass","Bu rota için gerekmiyor: Shinkansen'i tek seferlik biletle alıyorsunuz. Şehir içi için Suica yeterli."],
+ ["Hava","Aralık serin: ~5-12 °C*. Kat kat giyinin."]
+];
+const CHECK = [
+ ["Belgeler",["Pasaportlar (süre ve sayfa kontrolü), el çantasında","Vize/giriş şartlarının tamamlandığı (kontrol edildi)","Visit Japan Web QR kodları (göç + gümrük) telefonda","Seyahat sigortası poliçesi","Uçuş, otel, bilet onayları çıktı + telefonda"]],
+ ["Biletler",["Gotemba otobüsü (11 Aralık)","Shinkansen 13 Aralık (E koltuğu)","Shinkansen 16 Aralık (cam, Fuji tarafı)","Shibuya Sky (10 Aralık)","teamLab Planets (16 Aralık)","Wagyu / yakiniku rezervasyonları"]],
+ ["Para ve iletişim",["30.000-50.000 ¥ nakit","Suica (Apple Wallet veya fiziksel kart)","Kredi kartı limitleri ve yurtdışı kullanım","eSIM aktif, yedek: havalimanı Wi-Fi","Saat için ödeme yöntemi ve limit hazır"]],
+ ["Çanta",["Küçük çöp poşetleri (2-3)","Adaptör (A tipi), powerbank","Rahat ayakkabı (teamLab için kolay çıkan)","Kat kat giyim","Reçeteli ilaçlar + reçete","Küçük katlanır alışveriş çantası"]]
+];
+const NOTES = [["pnr1","Gidiş PNR (9 Aralık)"],["pnr2","Dönüş PNR (17 Aralık)"],["h1","Hotel Keihan Tokyo Yotsuya: rez. no / adres"],["h2","Hotel Elcient Osaka Umeda: rez. no / adres"],["ph","Eşimin telefonu"],["meet","Buluşma noktası / saati"],["emb","Türkiye Büyükelçiliği Tokyo (resmi siteden not edin)"]];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+
+function jst(){
+  const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const o={}; parts.forEach(p=>o[p.type]=p.value);
+  return {date:`${o.year}-${o.month}-${o.day}`, min:((+o.hour)%24)*60+(+o.minute), hm:`${String((+o.hour)%24).padStart(2,'0')}:${o.minute}`};
+}
+function daysUntil(iso){
+  const n=new Date(); const t=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+  const [y,m,d]=iso.split('-').map(Number); return Math.round((Date.UTC(y,m-1,d)-t)/864e5);
+}
+function startMin(t){ const m=t.match(/(\d{1,2}):(\d{2})/); return m? (+m[1])*60+(+m[2]) : null; }
+function mapUrl(q){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
+function dayLabel(iso){ const [y,m,d]=iso.split('-').map(Number); return {d, wd:WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]}; }
+
+/* ---------- state ---------- */
+let tab = store.get('tab','days');
+const todayJ = jst().date;
+let tripIdx = DAYS.findIndex(d=>d.iso===todayJ);
+let dayIdx = tripIdx>=0 ? tripIdx : Math.min(Math.max(store.get('day',0),0),DAYS.length-1);
+
+function setStatus(){
+  const j=jst(); let s;
+  if(tripIdx>=0) s=`Gün ${tripIdx+1}/9 · Japonya saati ${j.hm}`;
+  else { const k=daysUntil("2026-12-09"); s = k>0 ? `Yolculuğa ${k} gün kaldı` : (k===0?'Bugün yola çıkıyorsunuz!':'Umarız harikaydı! 🎌'); }
+  $('#status').textContent=s;
+}
+
+/* ---------- views ---------- */
+function viewDays(){
+  const d=DAYS[dayIdx];
+  const chips=DAYS.map((x,i)=>{const l=dayLabel(x.iso);return `<button class="chip ${i===dayIdx?'on':''} ${i===tripIdx?'today':''}" data-day="${i}"><b>${l.d}</b><small>${l.wd}</small></button>`}).join('');
+  let nowIdx=-1;
+  if(dayIdx===tripIdx){ const m=jst().min; d.rows.forEach((r,i)=>{const s=startMin(r.t); if(s!==null && s<=m) nowIdx=i;}); }
+  const done=store.get('done',{});
+  const rows=d.rows.map((r,i)=>{
+    const key=`${d.no}:${i}`; const isDone=!!done[key];
+    return `<div class="row ${i===nowIdx?'now':''} ${isDone?'done':''}" id="r${i}">
+      <div class="time"><button data-done="${key}">${esc(r.t)}</button>${i===nowIdx?'<span class="now-tag">ŞİMDİ</span>':''}</div>
+      <div class="body"><div class="a">${r.a}</div><div class="n">${esc(r.n)}</div>
+      ${r.map?`<a class="map" href="${mapUrl(r.map)}" target="_blank" rel="noopener">📍 Haritada aç</a>`:''}</div></div>`;
+  }).join('');
+  const info=d.info.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(v)}</div>`).join('');
+  return `<div class="chips" id="chips">${chips}</div>
+    <div class="band"><h2>Gün ${d.no} · ${esc(d.date)}</h2><p>${esc(d.title)} - ${esc(d.sub)}</p></div>
+    <div class="info">${info}</div>${rows}
+    <div class="box amber"><b class="t">${esc(d.noteT)}</b>${esc(d.note)}</div>
+    <div class="box green"><b class="t">Yağmur / B planı</b>${esc(d.rain)}</div>
+    <div class="pager"><button data-nav="-1" ${dayIdx===0?'disabled':''}>← Önceki gün</button><button class="p" data-nav="1" ${dayIdx===DAYS.length-1?'disabled':''}>Sonraki gün →</button></div>
+    <div style="text-align:center"><button class="link" data-reset="${d.no}">Bu günün işaretlerini sıfırla</button></div>
+    <div class="foot">* işaretli bilgileri yola çıkmadan resmi kaynaktan teyit edin.</div>`;
+}
+function viewRez(){
+  const st=store.get('rez',{});
+  const items=REZ.map((r,i)=>{
+    const k=daysUntil(r.due); let b=''; 
+    if(!st[i]){ if(k<0) b=`<span class="badge late">Süresi geçti</span>`; else if(k<=14) b=`<span class="badge soon">${k===0?'Bugün':k+' gün kaldı'}</span>`; else b=`<span class="badge">${k} gün kaldı</span>`; }
+    return `<div class="item ${st[i]?'done':''}"><button class="ck" data-rez="${i}">${st[i]?'✓':''}</button>
+      <div><div>${b} <span class="badge">${esc(r.when)}</span></div><div class="ttl">${esc(r.t)}</div><div class="d">${esc(r.d)}</div></div></div>`;
+  }).join('');
+  return `<h3>Rezervasyon ve hazırlık takvimi</h3>${items}
+    <div class="box soft"><b class="t">Rezervasyon gerektirmeyenler</b>Gyukatsu Motomura (açılışta sıraya girin), Okonomiyaki Okaru (sıra olabilir), Ichiran, Tsukiji, konveyör suşi. Otel check-in genelde 15:00*, check-out 11:00*; erken varışta bagajı resepsiyona bırakın.</div>`;
+}
+function viewTax(){
+  const steps=TAX_STEPS.map((s,i)=>`<div class="item"><div class="ttl" style="flex:0 0 22px">${i+1}</div><div class="d" style="margin:0;color:var(--text);font-size:14px">${s}</div></div>`).join('');
+  const strat=TAX_STRAT.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('');
+  return `<h3>Yeni sistem: önce öde, çıkışta geri al</h3>${steps}
+    <div class="foot" style="text-align:left;margin-top:0">Kaynaklar: JNTO / Travel Japan, MATCHA, KIX Duty Free, Rakuten Travel (Eylül 2026). Detayları yola çıkmadan resmi kaynaktan teyit edin.</div>
+    <h3>Bizim stratejimiz</h3><table>${strat}</table>
+    <h3>Narita'da sıra</h3>
+    <div class="box amber"><b class="t">1) Tax-free kiosku → 2) Check-in ve bagaj → 3) Güvenlik/pasaport</b>Kiosk check-in'den ÖNCE. Kırmızı çıkarsa ürünleri gümrük noktasında gösterin. Saat el bagajında kalır.</div>`;
+}
+function viewTips(){
+  const ad=ADAP.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+  const ph=PHR.map(([tr,jp,ro],i)=>`<button class="ph" data-ph="${i}"><span><span class="jp">${jp}</span><small>${esc(tr)} · ${esc(ro)}</small></span><span>🔍</span></button>`).join('');
+  const tips=TIPS.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+  const notes=store.get('notes',{});
+  const nf=NOTES.map(([k,l])=>`<label class="f" for="n_${k}">${esc(l)}</label><input class="f" id="n_${k}" data-note="${k}" value="${esc(notes[k]||'')}" autocomplete="off">`).join('');
+  return `<h3>Acil durum</h3>
+    <a class="call" href="tel:110">Polis 110</a><a class="call" href="tel:119">Ambulans / İtfaiye 119</a><a class="call" href="tel:05038162787" style="background:var(--ink)">JNTO Turist Hattı*</a>
+    <h3>Personele göster</h3>${ph}
+    <h3>Sosyal adap</h3><table>${ad}</table>
+    <h3>Pratik</h3><table>${tips}</table>
+    <h3>Notlarım (yalnızca bu telefonda saklanır)</h3>${nf}`;
+}
+function viewList(){
+  const st=store.get('chk',{});
+  return CHECK.map(([g,its],gi)=>`<h3>${esc(g)}</h3>`+its.map((t,i)=>{const k=`${gi}:${i}`;return `<div class="item ${st[k]?'done':''}"><button class="ck" data-chk="${k}">${st[k]?'✓':''}</button><div class="ttl" style="font-weight:500;font-size:15px">${esc(t)}</div></div>`}).join('')).join('')
+   +`<div class="foot">İyi yolculuklar! Yoi tabi o! (よい旅を)</div>`;
+}
+
+/* ---------- render ---------- */
+function render(keepScroll){
+  const y=window.scrollY;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('#app').innerHTML = ({days:viewDays,rez:viewRez,tax:viewTax,tips:viewTips,list:viewList})[tab]();
+  if(keepScroll) window.scrollTo(0,y); else window.scrollTo(0,0);
+  if(tab==='days'){
+    const c=$('.chip.on'); if(c) c.scrollIntoView({inline:'center',block:'nearest'});
+    const n=$('.row.now'); if(n && !keepScroll) setTimeout(()=>n.scrollIntoView({block:'center'}),50);
+  }
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t],[data-day],[data-nav],[data-done],[data-rez],[data-chk],[data-ph],[data-reset]'); if(!t) return;
+  if(t.dataset.t){ tab=t.dataset.t; store.set('tab',tab); render(); }
+  else if(t.dataset.day!==undefined){ dayIdx=+t.dataset.day; store.set('day',dayIdx); render(); }
+  else if(t.dataset.nav){ dayIdx=Math.min(Math.max(dayIdx+ +t.dataset.nav,0),DAYS.length-1); store.set('day',dayIdx); render(); }
+  else if(t.dataset.done){ const d=store.get('done',{}); d[t.dataset.done]=!d[t.dataset.done]; store.set('done',d); render(true); }
+  else if(t.dataset.rez!==undefined){ const d=store.get('rez',{}); d[t.dataset.rez]=!d[t.dataset.rez]; store.set('rez',d); render(true); }
+  else if(t.dataset.chk){ const d=store.get('chk',{}); d[t.dataset.chk]=!d[t.dataset.chk]; store.set('chk',d); render(true); }
+  else if(t.dataset.ph!==undefined){ const p=PHR[+t.dataset.ph]; $('#ov1').textContent=p[1]; $('#ov2').textContent=p[0]+' · '+p[2]; $('#ov').style.display='flex'; }
+  else if(t.dataset.reset){ const d=store.get('done',{}); Object.keys(d).forEach(k=>{ if(k.startsWith(t.dataset.reset+':')) delete d[k]; }); store.set('done',d); render(true); }
+});
+document.addEventListener('input',e=>{ const k=e.target.dataset && e.target.dataset.note; if(k){ const n=store.get('notes',{}); n[k]=e.target.value; store.set('notes',n); } });
+
+setStatus(); setInterval(()=>{ setStatus(); if(tab==='days' && dayIdx===tripIdx) render(true); }, 60000);
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
